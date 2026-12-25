@@ -1,0 +1,24 @@
+{
+  "best_model": "random_forest",
+  "feature_columns": [
+    "hour_of_day",
+    "day_of_week",
+    "customer_historical_tx_count",
+    "customer_avg_amount",
+    "customer_std_amount",
+    "amount_deviation",
+    "time_since_last_tx_seconds",
+    "tx_count_last_1h",
+    "is_new_device",
+    "amount",
+    "product_category_books",
+    "product_category_clothing",
+    "product_category_electronics",
+    "product_category_groceries",
+    "product_category_home",
+    "product_category_luxury",
+    "product_category_travel"
+  ],
+  "model_version": "v1",
+  "decision_threshold": 0.4260799968733511
+}

@@ -1,0 +1,64 @@
+[
+  {
+    "connected": true,
+    "tls_version": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "http_status": "HTTP/1.0 200 OK",
+    "error": null,
+    "scenario": "Valid certificate (signed by trusted CA, in date, right hostname)",
+    "expected": "Connection succeeds",
+    "as_expected": true
+  },
+  {
+    "connected": false,
+    "error": "certificate rejected: certificate has expired",
+    "scenario": "Expired certificate",
+    "expected": "Rejected: certificate has expired",
+    "as_expected": true
+  },
+  {
+    "connected": false,
+    "error": "certificate rejected: Hostname mismatch, certificate is not valid for 'localhost'.",
+    "scenario": "Wrong hostname (certificate issued for shop.example.com)",
+    "expected": "Rejected: hostname mismatch",
+    "as_expected": true
+  },
+  {
+    "connected": false,
+    "error": "certificate rejected: unable to get local issuer certificate",
+    "scenario": "Untrusted issuer (client does not trust the test CA)",
+    "expected": "Rejected: unable to verify issuer",
+    "as_expected": true
+  },
+  {
+    "connected": false,
+    "error": "TLS handshake failed: TLSV1_ALERT_PROTOCOL_VERSION",
+    "scenario": "Old protocol (client limited to TLS 1.1)",
+    "expected": "Rejected: server requires TLS 1.2 or newer",
+    "as_expected": true
+  },
+  {
+    "connected": false,
+    "error": "certificate rejected: self-signed certificate",
+    "scenario": "Real backend, system trust store (self-signed certificate)",
+    "expected": "Rejected: self-signed, untrusted",
+    "as_expected": true
+  },
+  {
+    "connected": true,
+    "tls_version": "TLSv1.3",
+    "cipher": "TLS_AES_256_GCM_SHA384",
+    "http_status": "HTTP/1.1 200 OK",
+    "error": null,
+    "scenario": "Real backend, its own certificate trusted (pinned)",
+    "expected": "Connection succeeds over TLS 1.2+",
+    "as_expected": true
+  },
+  {
+    "connected": false,
+    "error": "TLS handshake failed: UNEXPECTED_EOF_WHILE_READING",
+    "scenario": "Real backend, client limited to TLS 1.1",
+    "expected": "Rejected: backend refuses TLS older than 1.2",
+    "as_expected": true
+  }
+]

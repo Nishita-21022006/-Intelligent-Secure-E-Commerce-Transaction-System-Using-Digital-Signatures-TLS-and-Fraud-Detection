@@ -1,0 +1,17 @@
+POST /auth/login HTTP/1.1
+Accept-Encoding: identity
+Content-Length: 63
+Host: 127.0.0.1:8001
+User-Agent: Python-urllib/3.13
+Content-Type: application/json
+Connection: close
+
+{"username": "wireshark_demo", "password": "Demo-Password-123"}
+HTTP/1.1 401 Unauthorized
+date: Sun, 06 Dec 2026 08:23:46 GMT
+server: uvicorn
+content-length: 43
+content-type: application/json
+connection: close
+
+{"detail":"Incorrect username or password"}
